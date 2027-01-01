@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "ChingYangAgent",
+  "version": "1.0.0",
+  "description": "ChingYangAgent (輕颺) — Silent multi-browser controller for AI agents via local MCP 2.x or Cloudflare Pages/DO remote relay, with native Tampermonkey-compatible userscript engine",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "ChingYangAgent",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "tabs",
+    "activeTab",
+    "scripting",
+    "storage",
+    "alarms",
+    "userScripts"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}

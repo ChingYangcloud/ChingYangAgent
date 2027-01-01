@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check Python syntax
+        run: python3 -m py_compile server/*.py bin/cagent.py
+      - name: Check Extension ES Modules syntax
+        run: |
+          node --input-type=module --check < extension/background.js
+          for f in extension/bg/*.js; do
+            node --input-type=module --check < "$f"
+          done
+      - name: Check Extension Classic Scripts & Shim JS syntax
+        run: |
+          node --check extension/content.js
+          node --check extension/keep_visible_main.js
+          node --check extension/popup/popup.js
+          node --check server/mcp_shim.js
+      - name: Check Cloudflare Worker ESM syntax
+        run: |
+          node --input-type=module --check < cloudflare-worker/src/worker.js
+          node --input-type=module --check < cloudflare-worker/pages/_worker.js
+      - name: Validate manifest.json & LF line endings
+        run: |
+          python3 -c "import json; m = json.load(open('extension/manifest.json', encoding='utf-8')); assert m['background']['type'] == 'module'"
+          ! grep -rlU --exclude-dir=icons --exclude-dir=__pycache__ $'\r' extension/ server/ bin/ cloudflare-worker/

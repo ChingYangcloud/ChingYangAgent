@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChingYangAgent</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-group">
+        <img src="../icons/icon-48.png" alt="logo" class="logo">
+        <div>
+          <div class="title">ChingYangAgent</div>
+          <div class="subtitle">輕颺 · AI 静默浏览器接管中继</div>
+        </div>
+      </div>
+      <div id="statusBadge" class="badge disconnected">未连接</div>
+    </header>
+
+    <!-- Connection Settings Card -->
+    <div class="card">
+      <div class="form-group">
+        <label for="serverUrl">本地中继地址 (留空则跳过本地)</label>
+        <input type="text" id="serverUrl" placeholder="ws://127.0.0.1:18800/ws" spellcheck="false">
+      </div>
+      <div class="form-group">
+        <label for="remoteUrl">远程同步地址 (自建 Cloudflare Pages/Worker，留空关闭)</label>
+        <input type="text" id="remoteUrl" placeholder="wss://&lt;your-relay&gt;.pages.dev/sync" spellcheck="false">
+      </div>
+      <div class="form-group">
+        <label for="authToken">本地鉴权令牌 (Local Token，对应 .bridge_token)</label>
+        <div class="inline-row">
+          <input type="password" id="authToken" placeholder="粘贴本地 .bridge_token" spellcheck="false">
+          <button id="btnToggleToken" class="btn btn-small" type="button" title="显示/隐藏">👁️</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="remoteToken">远程鉴权令牌 (Remote Token，留空则复用本地令牌)</label>
+        <div class="inline-row">
+          <input type="password" id="remoteToken" placeholder="可选：独立远程 SYNC_TOKEN（留空复用本地）" spellcheck="false">
+          <button id="btnToggleRemoteToken" class="btn btn-small" type="button" title="显示/隐藏">👁️</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="browserLabel">当前浏览器标识 (<span id="browserIdHint">检测中...</span>)</label>
+        <div class="inline-row">
+          <input type="text" id="browserLabel" placeholder="例如: 主力Chrome / Edge / 小号" spellcheck="false">
+          <button id="btnSaveLabel" class="btn btn-small">保存别名</button>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button id="btnConnect" class="btn btn-primary">连接服务</button>
+        <button id="btnDisconnect" class="btn btn-secondary">全部断开</button>
+      </div>
+      <div class="checkbox-group" style="display:flex;gap:14px;flex-wrap:wrap;">
+        <label>
+          <input type="checkbox" id="autoConnect" checked> 启动时自动连接
+        </label>
+        <label>
+          <input type="checkbox" id="remoteEnabled"> 同时启用远程通道
+        </label>
+      </div>
+    </div>
+
+    <!-- Active Tab & Agent Status Card -->
+    <div class="card">
+      <div class="section-title">当前激活标签页</div>
+      <div id="activeTabInfo" class="tab-info">
+        <div class="tab-title" id="tabTitle">正在加载...</div>
+        <div class="tab-url" id="tabUrl">-</div>
+      </div>
+      <div class="quick-tools">
+        <button id="btnCopyMcp" class="btn btn-small">📋 复制 MCP 配置</button>
+        <button id="btnRefreshTabs" class="btn btn-small">🔄 刷新状态</button>
+      </div>
+    </div>
+
+    <!-- Live Execution Logs -->
+    <div class="card logs-card">
+      <div class="logs-header">
+        <span class="section-title">实时执行日志</span>
+        <button id="btnClearLogs" class="btn-link">清空</button>
+      </div>
+      <div id="logsList" class="logs-list">
+        <div class="empty-logs">等待智能体指令连接...</div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>ChingYangAgent v1.0.0</span>
+      <span class="hint">本地 + 远程双通道</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
